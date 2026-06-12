@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haidar Khoirul Abror – Administration & Event Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --ink2: #4a4a46;
+    --ink3: #8a8a84;
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0ea;
+    --accent2: #c8a96e;
+    --border: #e0ddd6;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink2);
+    text-decoration: none;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    gap: 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--ink2);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #1e3d2a; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color .2s, transform .15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink2); transform: translateY(-1px); }
+
+  /* Hero visual — signature element */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform .25s;
+  }
+  .stat-card:hover { transform: translateX(6px); }
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .stat-label { font-size: 12px; color: var(--ink3); font-weight: 500; letter-spacing: .03em; }
+  .stat-value { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .stat-card.accent-card {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .stat-card.accent-card .stat-icon { background: rgba(255,255,255,0.15); }
+  .stat-card.accent-card .stat-icon svg { stroke: #fff; }
+  .stat-card.accent-card .stat-label { color: rgba(255,255,255,0.65); }
+  .stat-card.accent-card .stat-value { color: #fff; }
+
+  /* SECTIONS */
+  section { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 300;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-body { font-size: 16px; color: var(--ink2); line-height: 1.9; }
+  .about-body p { margin-bottom: 1.2rem; }
+  .skills-group { margin-bottom: 1.8rem; }
+  .skills-group-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--ink2);
+    background: var(--white);
+    transition: border-color .2s, color .2s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.highlight { background: var(--accent-light); border-color: var(--accent-light); color: var(--accent); }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: none; }
+  .exp-meta { padding-top: 4px; }
+  .exp-org {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .exp-period {
+    font-size: 13px;
+    color: var(--ink3);
+  }
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-points li {
+    font-size: 15px;
+    color: var(--ink2);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .exp-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .proj-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+  .proj-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+  .proj-card:hover::before { transform: scaleX(1); }
+  .proj-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .proj-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .proj-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .proj-period { font-size: 12px; color: var(--ink3); font-weight: 500; }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--accent);
+    border-radius: 16px;
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .contact-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .contact-sub { font-size: 15px; color: rgba(255,255,255,0.7); }
+  .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity .2s;
+  }
+  .btn-white:hover { opacity: .9; }
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: border-color .2s;
+  }
+  .btn-outline-white:hover { border-color: #fff; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink3);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .stat-card, .proj-card { transition: none; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 5rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: .5rem; }
+    .contact-box { padding: 2.5rem 1.5rem; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Haidar K.A.</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portofolio</p>
+    <h1>Haidar<br><em>Khoirul Abror</em></h1>
+    <p class="hero-desc">
+      Fresh graduate IPS dengan pengalaman nyata di administrasi event dan koordinasi tim. Siap berkontribusi di bidang administrasi, bisnis, dan komunikasi.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:dargantng@gmail.com" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Hubungi Saya
+      </a>
+      <a href="#experience" class="btn-secondary">Lihat Pengalaman ↓</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card accent-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Posisi yang dituju</p>
+        <p class="stat-value">Administration & Event Staff</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Pendidikan</p>
+        <p class="stat-value">MAN 1 Kota Serang – IPS, Lulus 2025</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Pengalaman event</p>
+        <p class="stat-value">2 kegiatan formal (Usher & Registrasi)</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div>
+        <p class="stat-label">Kepemimpinan</p>
+        <p class="stat-value">Ketua Kelas 2024–2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-label">01</span>
+    <h2 class="section-title">Tentang saya</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>Saya lulusan jurusan Ilmu Pengetahuan Sosial dari MAN 1 Kota Serang (2025) dengan minat yang kuat di bidang administrasi, bisnis, dan komunikasi.</p>
+      <p>Pengalaman saya di lapangan — mulai dari mengelola registrasi event, mendampingi tamu di seminar nasional, hingga memimpin koordinasi kelas — membentuk saya menjadi pribadi yang detail, adaptif, dan berorientasi pada solusi.</p>
+      <p>Saya percaya bahwa pengelolaan administrasi yang baik adalah fondasi dari setiap organisasi yang berjalan lancar. Terbuka untuk kesempatan magang atau posisi entry-level.</p>
+    </div>
+    <div class="reveal">
+      <div class="skills-group">
+        <p class="skills-group-label">Hard skills</p>
+        <div class="skill-pills">
+          <span class="pill highlight">Microsoft Office</span>
+          <span class="pill highlight">Data Entry</span>
+          <span class="pill highlight">Event Registration</span>
+          <span class="pill">Administration</span>
+          <span class="pill">Akuntansi Dasar</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <p class="skills-group-label">Soft skills</p>
+        <div class="skill-pills">
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Time Management</span>
+          <span class="pill">Teamwork</span>
+          <span class="pill">Adaptability</span>
+          <span class="pill">Komunikasi</span>
+          <span class="pill">Koordinasi Tim</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <p class="skills-group-label">Bahasa</p>
+        <div class="skill-pills">
+          <span class="pill highlight">Bahasa Indonesia</span>
+          <span class="pill">Bahasa Inggris (dasar)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background: var(--white); max-width: 100%; padding: 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 6rem 2rem;">
+    <div class="section-header reveal">
+      <span class="section-label">02</span>
+      <h2 class="section-title">Pengalaman</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-org">Festival Seni</p>
+          <p class="exp-period">Kegiatan Sekolah</p>
+        </div>
+        <div>
+          <p class="exp-role">Registration Staff</p>
+          <ul class="exp-points">
+            <li>Mengelola daftar hadir dan tiket masuk peserta secara akurat dan efisien.</li>
+            <li>Menyambut tamu serta mendistribusikan perlengkapan acara sesuai prosedur.</li>
+            <li>Memberikan informasi jadwal kegiatan kepada peserta dengan ramah dan profesional.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <p class="exp-org">Seminar Nasional Ekonomi</p>
+          <p class="exp-period">Kegiatan Sekolah</p>
+        </div>
+        <div>
+          <p class="exp-role">Usher</p>
+          <ul class="exp-points">
+            <li>Mendampingi tamu undangan dan pembicara selama acara berlangsung.</li>
+            <li>Mengatur tempat duduk sesuai protokol dan standar acara formal.</li>
+            <li>Menyampaikan informasi acara kepada peserta secara jelas dan tepat waktu.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-label">03</span>
+    <h2 class="section-title">Proyek & kepemimpinan</h2>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <p class="proj-tag">Kepemimpinan</p>
+      <p class="proj-name">Ketua Kelas – Tata Tertib & Kebersihan</p>
+      <p class="proj-desc">Merancang sistem jadwal piket harian, menyusun aturan kebersihan bersama, dan mengkoordinasi 30+ siswa agar menjaga kerapian dan ketertiban kelas secara mandiri.</p>
+      <p class="proj-period">MAN 1 Kota Serang · 2024–2025</p>
+    </div>
+    <div class="proj-card reveal">
+      <p class="proj-tag">Aktivitas</p>
+      <p class="proj-name">Kelompok Studi IPS & Debat</p>
+      <p class="proj-desc">Aktif dalam kelompok studi IPS untuk pendalaman materi Ekonomi, Sosiologi, dan Geografi. Berpartisipasi dalam ekstrakurikuler debat yang melatih kemampuan berpikir kritis dan komunikasi publik.</p>
+      <p class="proj-period">MAN 1 Kota Serang · 2022–2025</p>
+    </div>
+    <div class="proj-card reveal">
+      <p class="proj-tag">Panitia Event</p>
+      <p class="proj-name">Panitia Event Sekolah</p>
+      <p class="proj-desc">Terlibat sebagai panitia dalam berbagai kegiatan sekolah, menangani koordinasi teknis, administrasi peserta, dan kelancaran operasional acara dari persiapan hingga selesai.</p>
+      <p class="proj-period">MAN 1 Kota Serang · 2022–2025</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top: 0; padding-bottom: 6rem;">
+  <div class="contact-box reveal">
+    <div>
+      <p class="contact-heading">Mari terhubung</p>
+      <p class="contact-sub">Serang, Banten · Terbuka untuk magang & posisi entry-level</p>
+    </div>
+    <div class="contact-actions">
+      <a href="mailto:dargantng@gmail.com" class="btn-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email Saya
+      </a>
+      <a href="https://linkedin.com/in/haidar-khoirul-abror" target="_blank" class="btn-outline-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Haidar Khoirul Abror · Dibuat dengan HTML & CSS · Dihosting di GitHub Pages</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
